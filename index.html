@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>YURAMI — Photobooth</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">yurami<span>.</span></a>
+    <span class="nav-label">ONLINE PHOTOBOOTH</span>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <p class="eyebrow">✳ YOUR LITTLE MEMORY STUDIO</p>
+
+      <h1>
+        Keep your<br>
+        little moments.
+      </h1>
+
+      <p class="description">
+        Take a picture, choose your favorite frame,
+        and keep every little memory.
+      </p>
+
+      <a href="#frames" class="main-button">
+        Let's take photos ↗
+      </a>
+
+      <div class="hero-decoration">
+        ✳ &nbsp; SMILE! &nbsp; ✳
+      </div>
+    </section>
+
+    <section class="frames-section" id="frames">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Choose your frame</h2>
+        </div>
+        <span class="frame-count">04 FRAMES</span>
+      </div>
+
+      <div class="frame-grid">
+
+        <button class="frame-card active"
+          data-frame="vintage">
+
+          <div class="frame-preview vintage">
+            <div class="sample-photo">✿</div>
+            <div class="sample-photo">♡</div>
+            <div class="sample-photo">✧</div>
+            <small>little memories</small>
+          </div>
+
+          <span>01. Vintage</span>
+        </button>
+
+        <button class="frame-card"
+          data-frame="coquette">
+
+          <div class="frame-preview coquette">
+            <div class="sample-photo">♡</div>
+            <div class="sample-photo">୨୧</div>
+            <div class="sample-photo">♡</div>
+            <small>sweet moments</small>
+          </div>
+
+          <span>02. Coquette</span>
+        </button>
+
+        <button class="frame-card"
+          data-frame="minimal">
+
+          <div class="frame-preview minimal">
+            <div class="sample-photo">✧</div>
+            <div class="sample-photo">✧</div>
+            <div class="sample-photo">✧</div>
+            <small>the simple days</small>
+          </div>
+
+          <span>03. Minimal</span>
+        </button>
+
+        <button class="frame-card"
+          data-frame="retro">
+
+          <div class="frame-preview retro">
+            <div class="sample-photo">★</div>
+            <div class="sample-photo">✿</div>
+            <div class="sample-photo">★</div>
+            <small>good old days</small>
+          </div>
+
+          <span>04. Retro</span>
+        </button>
+
+      </div>
+
+      <button class="start-button" id="startButton">
+        Start photobooth →
+      </button>
+
+      <p class="helper-text" id="selectedText">
+        Selected: Vintage Collection
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>YURAMI © 2026 · MADE WITH LOVE</p>
+    <p>little moments, kept forever.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
