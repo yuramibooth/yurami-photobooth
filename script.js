@@ -1,56 +1,88 @@
-// 1. Ambil semua kartu frame
-const frameCards = document.querySelectorAll('.frame-card');
 
-// 2. Ambil tulisan pilihan frame
-const selectedText = document.getElementById('selectedText');
+const camera = document.getElementById("camera");
+const placeholder = document.getElementById("camera-placeholder");
+const message = document.getElementById("camera-message");
 
-// 3. Simpan pilihan frame
-let selectedFrame = 'vintage';
+const startButton = document.getElementById("start-camera");
+const stopButton = document.getElementById("stop-camera");
+const switchButton = document.getElementById("switch-camera");
 
-// 4. Nama koleksi frame
-const frameNames = {
-  vintage: 'Vintage Collection',
-  coquette: 'Coquette Collection',
-  minimal: 'Minimal Collection',
-  retro: 'Retro Collection'
-};
+let stream = null;
+let facingMode = "user";
 
-// 5. Ketika kartu frame diklik
-frameCards.forEach(function(card) {
+// PILIH FRAME
+const frameOptions = document.querySelectorAll(".frame-option");
 
-  card.addEventListener('click', function() {
-
-    // Hilangkan tanda aktif dari semua kartu
-    frameCards.forEach(function(item) {
-      item.classList.remove('active');
+frameOptions.forEach((button) => {
+  button.addEventListener("click", () => {
+    frameOptions.forEach((item) => {
+      item.classList.remove("active");
     });
 
-    // Aktifkan kartu yang dipilih
-    card.classList.add('active');
-
-    // Simpan nama frame
-    selectedFrame = card.dataset.frame;
-
-    // Perbarui tulisan pilihan
-    selectedText.textContent =
-      'Selected: ' + frameNames[selectedFrame];
-
-    console.log('Frame dipilih:', selectedFrame);
-
+    button.classList.add("active");
   });
-
 });
 
-// 6. Tombol mulai photobooth
-const startButton = document.getElementById('startButton');
+// MULAI KAMERA
+async function startCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    message.textContent = "Browser tidak mendukung akses kamera.";
+    return;
+  }
 
-startButton.addEventListener('click', function() {
+  stopCamera();
 
-  alert(
-    'You selected ' +
-    frameNames[selectedFrame] +
-    '! Camera feature coming soon ♡'
-  );
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: facingMode
+      },
+      audio: false
+    });
 
-});
+    camera.srcObject = stream;
+    camera.style.display = "block";
+    placeholder.style.display = "none";
 
+    await camera.play();
+
+    message.textContent = "Your camera is ready! ♡";
+
+  } catch (error) {
+    console.error(error);
+
+    camera.style.display = "none";
+    placeholder.style.display = "block";
+
+    if (error.name === "NotAllowedError") {
+      message.textContent = "Please allow camera permission to continue.";
+    } else if (error.name === "NotFoundError") {
+      message.textContent = "Camera not found on this device.";
+    } else {
+      message.textContent = "Unable to open camera. Please try again.";
+    }
+  }
+}
+
+// HENTIKAN KAMERA
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach((track) => track.stop());
+    stream = null;
+  }
+
+  camera.srcObject = null;
+  camera.style.display = "none";
+  placeholder.style.display = "block";
+  message.textContent = "Camera is turned off.";
+}
+
+// GANTI KAMERA DEPAN / BELAKANG
+async function switchCamera() {
+  facingMode = facingMode === "user" ? "environment" : "user";
+  await startCamera();
+}
+
+startButton.addEventListener("click", startCamera);
+stopButton.addEventListener("click", stopCamera);
+switchButton.addEventListener("click", switchCamera);
