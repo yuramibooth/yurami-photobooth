@@ -655,6 +655,45 @@ download.addEventListener("click", async () => {
 
         // HEADER
 
+// FRAME-SPECIFIC DECORATIONS IN DOWNLOAD
+
+const frameDecorations = {
+    pastel: {
+        top: "✧  ♡  ☁  ✿  ♡  ✧",
+        bottom: "♡  ✧  ୨୧  ✿"
+    },
+
+    retro: {
+        top: "✿  1970s MEMORY  ✿",
+        bottom: "FILM NO. 001  •  FOREVER"
+    },
+
+    kpop: {
+        top: "★  ✧  ♡  ✦  ☆  ✧",
+        bottom: "MY LITTLE IDOL ♡"
+    },
+
+    coquette: {
+        top: "୨୧  🎀  ୨୧",
+        bottom: "♡ pearls & pretty things ♡"
+    }
+};
+
+const decoration = frameDecorations[selectedFrame];
+
+// TOP DECORATION
+
+c.textAlign = "center";
+c.font = "32px sans-serif";
+c.fillStyle = textColors[selectedFrame];
+
+c.fillText(
+    decoration.top,
+    width / 2,
+    145
+);
+
+
         c.fillStyle = textColors[selectedFrame];
 
         c.textAlign = "center";
@@ -792,17 +831,28 @@ download.addEventListener("click", async () => {
 
         // FOOTER
 
-        c.fillStyle = textColors[selectedFrame];
+        
+// FRAME-SPECIFIC FOOTER
 
-        c.font = "25px Georgia";
+c.fillStyle = textColors[selectedFrame];
+c.textAlign = "center";
 
-        c.textAlign = "center";
+c.font = "24px Georgia";
 
-        c.fillText(
-            "made with love ♡",
-            width / 2,
-            output.height - 25
-        );
+c.fillText(
+    decoration.bottom,
+    width / 2,
+    output.height - 65
+);
+
+c.font = "22px Georgia";
+
+c.fillText(
+    "made with love ♡",
+    width / 2,
+    output.height - 25
+);
+
 
         // SAVE PNG
 
