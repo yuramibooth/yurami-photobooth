@@ -1,187 +1,180 @@
-// DOWNLOAD PHOTO STRIP
+/* =================================
+   YURAMI FRAME DECORATIONS
+================================= */
 
-download.addEventListener("click", async () => {
+.photo-strip {
+    position: relative; /* <-- PERBAIKAN: supaya ::before & ::after tidak melayang keluar */
+    overflow: hidden;
+    isolation: isolate;
+}
 
-    if (photos.length === 0) {
-        alert("Ambil foto atau upload dari galeri terlebih dahulu!");
-        return;
-    }
+.photo-strip .photo-placeholder {
+    position: relative;
+    z-index: 1;
+}
 
-    try {
-        const output = document.createElement("canvas");
-        const c = output.getContext("2d");
+.photo-strip::before,
+.photo-strip::after {
+    position: absolute;
+    pointer-events: none;
+    white-space: pre-wrap;
+    z-index: 3;
+}
 
-        const width = 800;
-        const padding = 55;
-        const header = 120;
-        const photoHeight = 500;
-        const gap = 25;
-        const footer = 190; // <-- PERBAIKAN: dipertinggi agar dolls & footer tidak bertumpuk
+/* PASTEL */
 
-        const photoWidth = width - padding * 2;
+.photo-strip.pastel {
+    background: linear-gradient(145deg, #fce0e8, #e7ddfa, #dceff0);
+    border: 5px solid #fff;
+}
 
-        output.width = width;
-        output.height =
-            padding +
-            header +
-            photoHeight * 4 +
-            gap * 3 +
-            footer;
+.photo-strip.pastel::before {
+    content: "✧  ♡  ☁  ✿  ♡  ✧";
+    top: 57px;
+    left: 12px;
+    right: 12px;
+    text-align: center;
+    font-size: 16px;
+    color: #b18ab8;
+    opacity: .9;
+}
 
-        // THEME COLORS
-        const backgrounds = {
-            pastel: "#ead5ed",
-            retro: "#d6b795",
-            kpop: "#e8d3f8",
-            coquette: "#f7d5df"
-        };
+.photo-strip.pastel::after {
+    content: "♡   ✧   ୨୧   ✿";
+    bottom: 43px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 16px;
+    color: #b18ab8;
+}
 
-        const textColors = {
-            pastel: "#795f88",
-            retro: "#694b35",
-            kpop: "#815b9f",
-            coquette: "#a65e78"
-        };
+/* RETRO */
 
-        // BACKGROUND
-        c.fillStyle = backgrounds[selectedFrame];
-        c.fillRect(0, 0, width, output.height);
+.photo-strip.retro {
+    background: #d9bd9c;
+    border: 8px double #a37b55;
+    border-radius: 3px;
+}
 
-        // FRAME BORDER
-        c.strokeStyle = "#ffffff";
-        c.lineWidth = 13;
-        c.strokeRect(8, 8, width - 16, output.height - 16);
+.photo-strip.retro .strip-title {
+    letter-spacing: 3px;
+    border-bottom: 1px solid #a37b55;
+}
 
-        if (selectedFrame === "retro") {
-            c.strokeStyle = "#a98563";
-            c.lineWidth = 5;
-            c.strokeRect(20, 20, width - 40, output.height - 40);
-        }
+.photo-strip.retro::before {
+    content: "✿  1970s MEMORY  ✿";
+    top: 57px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #805d3d;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
 
-        if (selectedFrame === "coquette") {
-            c.strokeStyle = "#ffffff";
-            c.lineWidth = 5;
-            c.strokeRect(25, 25, width - 50, output.height - 50);
-        }
+.photo-strip.retro::after {
+    content: "FILM NO. 001  •  FOREVER";
+    bottom: 42px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #805d3d;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
 
-        // FRAME-SPECIFIC DECORATIONS IN DOWNLOAD
-        const frameDecorations = {
-            pastel: {
-                top: "✧  ♡  ☁  ✿  ♡  ✧",
-                bottom: "♡  ✧  ୨୧  ✿"
-            },
-            retro: {
-                top: "✿  1970s MEMORY  ✿",
-                bottom: "FILM NO. 001  •  FOREVER"
-            },
-            kpop: {
-                top: "★  ✧  ♡  ✦  ☆  ✧",
-                bottom: "MY LITTLE IDOL ♡"
-            },
-            coquette: {
-                top: "୨୧  🎀  ୨୧",
-                bottom: "♡ pearls & pretty things ♡"
-            }
-        };
+.photo-strip.retro .photo-placeholder {
+    border: 3px solid #a37b55;
+    border-radius: 0;
+}
 
-        const decoration = frameDecorations[selectedFrame];
+/* KPOP */
 
-        // HEADER TITLE (digeser sedikit ke atas agar lega)
-        c.fillStyle = textColors[selectedFrame];
-        c.textAlign = "center";
-        c.font = "bold 34px Georgia";
-        c.fillText("YURAMI PHOTOBOOTH", width / 2, 85);
+.photo-strip.kpop {
+    background: linear-gradient(145deg, #dfd0ff, #ffcde6);
+    border: 5px solid white;
+    border-radius: 22px;
+}
 
-        // TOP DECORATION (digeser sedikit ke atas agar tidak mepet foto)
-        c.font = "30px sans-serif";
-        c.fillText(decoration.top, width / 2, 130);
+.photo-strip.kpop .strip-title {
+    font-weight: bold;
+    letter-spacing: 3px;
+}
 
-        // TOP STICKERS
-        c.font = "34px sans-serif";
-        if (selectedStickers.length > 0) {
-            c.textAlign = "left";
-            c.fillText(selectedStickers[0], 35, 85);
+.photo-strip.kpop::before {
+    content: "★  ✧  ♡  ✦  ☆  ✧";
+    top: 57px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 17px;
+    color: #9871c7;
+}
 
-            c.textAlign = "right";
-            c.fillText(
-                selectedStickers[1 % selectedStickers.length],
-                width - 35,
-                85
-            );
-        }
+.photo-strip.kpop::after {
+    content: "MY LITTLE IDOL ♡";
+    bottom: 42px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #9468b9;
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
 
-        // PHOTOS
-        for (let i = 0; i < MAX_PHOTOS; i++) {
-            const y = padding + header + i * (photoHeight + gap);
+.photo-strip.kpop .photo-placeholder {
+    border: 3px solid white;
+    border-radius: 12px;
+}
 
-            c.fillStyle = "rgba(255,255,255,0.55)";
-            c.fillRect(padding, y, photoWidth, photoHeight);
+/* COQUETTE */
 
-            if (photos[i]) {
-                const img = await loadImage(photos[i].image);
+.photo-strip.coquette {
+    background: #f8dce3;
+    border: 8px double white;
+    border-radius: 18px;
+}
 
-                c.save();
-                c.filter = filters[photos[i].filter];
-                drawCover(c, img, padding, y, photoWidth, photoHeight);
-                c.restore();
-            }
+.photo-strip.coquette .strip-title {
+    letter-spacing: 2px;
+}
 
-            // PHOTO STICKERS
-            if (selectedStickers.length > 0) {
-                c.font = "42px sans-serif";
+.photo-strip.coquette::before {
+    content: "୨୧  🎀  ୨୧";
+    top: 56px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #bd7c91;
+    font-size: 18px;
+}
 
-                c.textAlign = "left";
-                c.fillText(
-                    selectedStickers[i % selectedStickers.length],
-                    padding + 7,
-                    y + photoHeight - 10
-                );
+.photo-strip.coquette::after {
+    content: "♡  pearls & pretty things  ♡";
+    bottom: 42px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #b66f85;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+}
 
-                c.textAlign = "right";
-                c.fillText(
-                    selectedStickers[(i + 1) % selectedStickers.length],
-                    width - padding - 7,
-                    y + 45
-                );
-            }
-        }
+.photo-strip.coquette .photo-placeholder {
+    border: 2px solid white;
+    border-radius: 10px;
+}
 
-        // KPOP DOLLS (posisinya dinaikkan ke -115 agar tidak menumpuk footer)
-        if (selectedDolls.length > 0) {
-            c.textAlign = "center";
-            c.font = "55px sans-serif";
+/* KEEP DECORATIONS ABOVE PHOTO */
 
-            const dollGap = 80;
-            const totalWidth = (selectedDolls.length - 1) * dollGap;
-            const startX = width / 2 - totalWidth / 2;
-
-            selectedDolls.forEach((doll, index) => {
-                c.fillText(
-                    doll,
-                    startX + index * dollGap,
-                    output.height - 115
-                );
-            });
-        }
-
-        // FRAME-SPECIFIC FOOTER
-        c.fillStyle = textColors[selectedFrame];
-        c.textAlign = "center";
-        c.font = "24px Georgia";
-        c.fillText(decoration.bottom, width / 2, output.height - 60);
-
-        c.font = "22px Georgia";
-        c.fillText("made with love ♡", width / 2, output.height - 25);
-
-        // SAVE PNG
-        const link = document.createElement("a");
-        link.download = "YURAMI-photobooth.png";
-        link.href = output.toDataURL("image/png");
-        link.click();
-
-    } catch (error) {
-        console.error(error);
-        alert("Gagal membuat photostrip. Coba gunakan foto lain.");
-    }
-
-});
+.photo-strip .strip-dolls,
+.photo-strip .strip-decor,
+.photo-strip .strip-title {
+    position: relative;
+    z-index: 4;
+}
