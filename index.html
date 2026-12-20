@@ -4,98 +4,277 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YURAMI — Photobooth</title>
+    <meta name="theme-color" content="#ffe5df">
 
-    <link rel="stylesheet" href="style.css">
+    <title>YURAMI — Your Little Photo World</title>
+
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
 <header class="header">
-    <h1>yurami<span>♡</span></h1>
-    <p>little moments, captured forever.</p>
+    <div class="brand">yurami<span>♡</span></div>
+    <p>your little photo world</p>
 </header>
 
 <main class="container">
 
     <section class="intro">
-        <h2>Your Little Photobooth</h2>
-        <p>Choose your favorite frame and capture your moment!</p>
+        <span class="eyebrow">✿ A LITTLE MOMENT WITH YURAMI ✿</span>
+        <h1>Let's make memories!</h1>
+        <p>Choose your style, take your photos, and keep your little moments.</p>
     </section>
 
-    <section class="frame-section">
-        <h3>Choose Your Frame</h3>
+    <!-- FRAME -->
+    <section class="panel">
+        <h2>♡ Choose your frame</h2>
 
         <div class="frame-list">
 
             <button class="frame-option active" data-frame="pastel">
-                <div class="frame-preview pastel-preview">♡</div>
-                <span>Pastel</span>
+                <span class="frame-preview pastel-preview">♡</span>
+                Pastel
             </button>
 
             <button class="frame-option" data-frame="retro">
-                <div class="frame-preview retro-preview">✿</div>
-                <span>Retro</span>
+                <span class="frame-preview retro-preview">✿</span>
+                Retro
             </button>
 
             <button class="frame-option" data-frame="kpop">
-                <div class="frame-preview kpop-preview">☆</div>
-                <span>K-pop</span>
+                <span class="frame-preview kpop-preview">☆</span>
+                K-pop
             </button>
 
             <button class="frame-option" data-frame="coquette">
-                <div class="frame-preview coquette-preview">🎀</div>
-                <span>Coquette</span>
+                <span class="frame-preview coquette-preview">🎀</span>
+                Coquette
             </button>
 
         </div>
     </section>
 
-    <section class="booth">
+    <!-- CAMERA -->
+    <section class="panel">
+
+        <h2>♡ Your camera</h2>
 
         <div class="camera-box">
-            <video id="camera" autoplay playsinline></video>
-            <canvas id="canvas" hidden></canvas>
+
+            <video id="camera" autoplay playsinline muted></video>
 
             <div id="camera-message">
-                Camera preview will appear here ♡
+                <span>♡</span>
+                <p>Your camera will appear here</p>
+                <small>Let's capture something cute!</small>
             </div>
+
         </div>
 
-        <div class="controls">
-            <button id="startCamera">Start Camera</button>
-            <button id="capture">Take Photo</button>
-            <button id="reset">Reset</button>
+        <div class="camera-controls">
+
+            <button id="startCamera" class="primary-btn">
+                Start Camera
+            </button>
+
+            <button id="switchCamera" class="secondary-btn">
+                ⇄ Switch Camera
+            </button>
+
+        </div>
+
+        <p id="camera-status">Camera belum dinyalakan.</p>
+
+        <div class="capture-controls">
+
+            <button id="capture" class="capture-btn">
+                ♡ Take Photo
+            </button>
+
+            <button id="reset" class="reset-btn">
+                Reset Photos
+            </button>
+
+        </div>
+
+        <p id="photo-count">0 / 4 photos</p>
+
+        <div class="gallery-controls">
+
+            <input
+                type="file"
+                id="galleryInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <button id="galleryButton" class="gallery-btn">
+                ♡ Add from Gallery
+            </button>
+
         </div>
 
     </section>
 
-    <section class="result-section">
+    <!-- FILTER -->
+    <section class="panel">
 
-        <h3>Your Photostrip ♡</h3>
+        <h2>♡ Choose your filter</h2>
 
-        <div id="photo-strip" class="photo-strip pastel">
-            <div class="strip-title">YURAMI PHOTOBOOTH</div>
+        <div class="filter-list">
 
-            <div class="photo-placeholder">Photo 1</div>
-            <div class="photo-placeholder">Photo 2</div>
-            <div class="photo-placeholder">Photo 3</div>
-            <div class="photo-placeholder">Photo 4</div>
+            <button class="filter-option active" data-filter="normal">
+                <span class="filter-swatch normal-swatch"></span>
+                Original
+            </button>
 
-            <div class="strip-footer">made with love ♡</div>
+            <button class="filter-option" data-filter="soft">
+                <span class="filter-swatch soft-swatch"></span>
+                Soft Pink
+            </button>
+
+            <button class="filter-option" data-filter="vintage">
+                <span class="filter-swatch vintage-swatch"></span>
+                Vintage
+            </button>
+
+            <button class="filter-option" data-filter="cream">
+                <span class="filter-swatch cream-swatch"></span>
+                Cream
+            </button>
+
+            <button class="filter-option" data-filter="dreamy">
+                <span class="filter-swatch dreamy-swatch"></span>
+                Dreamy
+            </button>
+
+            <button class="filter-option" data-filter="bw">
+                <span class="filter-swatch bw-swatch"></span>
+                B&W
+            </button>
+
         </div>
 
-        <button id="download">Download Photo</button>
+    </section>
+
+    <!-- STICKERS -->
+    <section class="panel">
+
+        <h2>♡ Decorate your strip</h2>
+
+        <p class="section-desc">
+            Choose your favorite stickers!
+        </p>
+
+        <div class="sticker-list">
+
+            <button class="sticker-option" data-sticker="🎀">🎀</button>
+            <button class="sticker-option" data-sticker="♡">♡</button>
+            <button class="sticker-option" data-sticker="✧">✧</button>
+            <button class="sticker-option" data-sticker="🌷">🌷</button>
+            <button class="sticker-option" data-sticker="🍒">🍒</button>
+            <button class="sticker-option" data-sticker="🦋">🦋</button>
+            <button class="sticker-option" data-sticker="⭐">⭐</button>
+            <button class="sticker-option" data-sticker="🧸">🧸</button>
+            <button class="sticker-option" data-sticker="☁️">☁️</button>
+            <button class="sticker-option" data-sticker="୨୧">୨୧</button>
+            <button class="sticker-option" data-sticker="💌">💌</button>
+            <button class="sticker-option" data-sticker="🐰">🐰</button>
+
+        </div>
+
+        <h3 class="subheading">K-pop mini dolls ♡</h3>
+
+        <p class="section-desc">
+            Meet your little photobooth friends!
+        </p>
+
+        <div class="doll-list">
+
+            <button class="doll-option" data-doll="🐰🎀">
+                <span>🐰🎀</span>
+                <small>Bunny</small>
+            </button>
+
+            <button class="doll-option" data-doll="🐻💗">
+                <span>🐻💗</span>
+                <small>Berry</small>
+            </button>
+
+            <button class="doll-option" data-doll="🐱⭐">
+                <span>🐱⭐</span>
+                <small>Mimi</small>
+            </button>
+
+            <button class="doll-option" data-doll="🐼🩷">
+                <span>🐼🩷</span>
+                <small>Panda</small>
+            </button>
+
+            <button class="doll-option" data-doll="🐥🌼">
+                <span>🐥🌼</span>
+                <small>Sunny</small>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- RESULT -->
+    <section class="panel result-panel">
+
+        <h2>♡ Your little memories</h2>
+
+        <p class="section-desc">
+            Your photostrip will appear here.
+        </p>
+
+        <div id="photo-strip" class="photo-strip pastel">
+
+            <div class="strip-title">
+                YURAMI PHOTOBOOTH
+            </div>
+
+            <div class="photo-slots">
+
+                <div class="photo-placeholder">01 ♡</div>
+                <div class="photo-placeholder">02 ♡</div>
+                <div class="photo-placeholder">03 ♡</div>
+                <div class="photo-placeholder">04 ♡</div>
+
+            </div>
+
+            <div class="strip-decor">
+                ♡ made with love ♡
+            </div>
+
+        </div>
+
+        <div class="result-actions">
+
+            <button id="download" class="primary-btn">
+                ↓ Download Photostrip
+            </button>
+
+            <button id="resetDesign" class="secondary-btn">
+                Reset Decorations
+            </button>
+
+        </div>
 
     </section>
 
 </main>
 
 <footer>
-    <p>© 2026 YURAMI — made with ♡</p>
+    <div>yurami ♡</div>
+    <p>little moments, captured forever.</p>
+    <small>© 2026 YURAMI</small>
 </footer>
 
-<script src="script.js"></script>
+<script src="./script.js"></script>
 
 </body>
 </html>
