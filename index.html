@@ -1,280 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffe5df">
-
-    <title>YURAMI — Your Little Photo World</title>
-
+    <title>YURAMI — Photoism Style</title>
     <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
 
-<header class="header">
-    <div class="brand">yurami<span>♡</span></div>
-    <p>your little photo world</p>
-</header>
+<main class="app">
 
-<main class="container">
-
-    <section class="intro">
-        <span class="eyebrow">✿ A LITTLE MOMENT WITH YURAMI ✿</span>
-        <h1>Let's make memories!</h1>
-        <p>Choose your style, take your photos, and keep your little moments.</p>
+    <!-- SCREEN 1: START -->
+    <section id="screen-start" class="screen active">
+        <div class="logo">yurami<span>♡</span></div>
+        <h1>PHOTO BOOTH</h1>
+        <p class="subtitle">Take your photo with your favorite frame & partner!</p>
+        <button id="btnStart" class="btn-main">START</button>
     </section>
 
-    <!-- FRAME -->
-    <section class="panel">
-        <h2>♡ Choose your frame</h2>
-
-        <div class="frame-list">
-
-            <button class="frame-option active" data-frame="pastel">
-                <span class="frame-preview pastel-preview">♡</span>
-                Pastel
+    <!-- SCREEN 2: PILIH FRAME & PARTNER -->
+    <section id="screen-frame" class="screen">
+        <h2>1. Choose Your Frame</h2>
+        <div class="grid-frames">
+            <button class="frame-card active" data-frame="canva" data-src="./Salinan dari Salinan dari 자흐라 PHOTOSTRIP_20261231_184705_0000.png">
+                Canva Cute
             </button>
-
-            <button class="frame-option" data-frame="retro">
-                <span class="frame-preview retro-preview">✿</span>
-                Retro
+            <button class="frame-card" data-frame="spiderman" data-src="./frame-spiderman.png">
+                Spider-Man
             </button>
-
-            <button class="frame-option" data-frame="kpop">
-                <span class="frame-preview kpop-preview">☆</span>
-                K-pop
+            <button class="frame-card" data-frame="avengers" data-src="./frame-avengers.png">
+                Avengers
             </button>
+        </div>
 
-            <button class="frame-option" data-frame="coquette">
-                <span class="frame-preview coquette-preview">🎀</span>
-                Coquette
-            </button>
+        <h2>2. Choose Partner (Optional)</h2>
+        <div class="partner-controls">
+            <button class="partner-btn active" data-partner="none">No Partner</button>
+            <button class="partner-btn" data-partner="./partner-spiderman.png">Spider-Man PNG</button>
+            <label class="partner-btn upload-label">
+                + Upload dari Galeri
+                <input type="file" id="partnerUpload" accept="image/*" hidden>
+            </label>
+        </div>
+        <p id="partnerStatus" class="hint">Partner: Tidak ada</p>
 
+        <div class="nav-buttons">
+            <button id="btnBackToStart" class="btn-sub">Back</button>
+            <button id="btnNextToCamera" class="btn-main">Next: Camera →</button>
         </div>
     </section>
 
-    <!-- CAMERA -->
-    <section class="panel">
-
-        <h2>♡ Your camera</h2>
-
-        <div class="camera-box">
-
+    <!-- SCREEN 3: KAMERA & CAPTURE -->
+    <section id="screen-camera" class="screen">
+        <div class="camera-stage">
             <video id="camera" autoplay playsinline muted></video>
-
-            <div id="camera-message">
-                <span>♡</span>
-                <p>Your camera will appear here</p>
-                <small>Let's capture something cute!</small>
-            </div>
-
+            <img id="partnerPreview" class="partner-overlay" src="" alt="Partner" hidden>
+            <div id="countdown" class="countdown" hidden>3</div>
         </div>
 
-        <div class="camera-controls">
-
-            <button id="startCamera" class="primary-btn">
-                Start Camera
-            </button>
-
-            <button id="switchCamera" class="secondary-btn">
-                ⇄ Switch Camera
-            </button>
-
+        <p id="shotCounter">Photo 0 / 3</p>
+        <div class="camera-actions">
+            <button id="btnTake" class="btn-main">Take Photo (0/3)</button>
+            <button id="btnToResult" class="btn-sub" hidden>See Result →</button>
         </div>
-
-        <p id="camera-status">Camera belum dinyalakan.</p>
-
-        <div class="capture-controls">
-
-            <button id="capture" class="capture-btn">
-                ♡ Take Photo
-            </button>
-
-            <button id="reset" class="reset-btn">
-                Reset Photos
-            </button>
-
+        <div class="nav-buttons">
+            <button id="btnBackToFrame" class="btn-sub">← Ganti Frame</button>
         </div>
-
-        <p id="photo-count">0 / 4 photos</p>
-
-        <div class="gallery-controls">
-
-            <input
-                type="file"
-                id="galleryInput"
-                accept="image/*"
-                multiple
-                hidden
-            >
-
-            <button id="galleryButton" class="gallery-btn">
-                ♡ Add from Gallery
-            </button>
-
-        </div>
-
     </section>
 
-    <!-- FILTER -->
-    <section class="panel">
+    <!-- SCREEN 4: HASIL & DOWNLOAD -->
+    <section id="screen-result" class="screen">
+        <h2>Your Photostrip</h2>
+        <canvas id="resultCanvas" width="800" height="2400"></canvas>
 
-        <h2>♡ Choose your filter</h2>
-
-        <div class="filter-list">
-
-            <button class="filter-option active" data-filter="normal">
-                <span class="filter-swatch normal-swatch"></span>
-                Original
-            </button>
-
-            <button class="filter-option" data-filter="soft">
-                <span class="filter-swatch soft-swatch"></span>
-                Soft Pink
-            </button>
-
-            <button class="filter-option" data-filter="vintage">
-                <span class="filter-swatch vintage-swatch"></span>
-                Vintage
-            </button>
-
-            <button class="filter-option" data-filter="cream">
-                <span class="filter-swatch cream-swatch"></span>
-                Cream
-            </button>
-
-            <button class="filter-option" data-filter="dreamy">
-                <span class="filter-swatch dreamy-swatch"></span>
-                Dreamy
-            </button>
-
-            <button class="filter-option" data-filter="bw">
-                <span class="filter-swatch bw-swatch"></span>
-                B&W
-            </button>
-
+        <div class="nav-buttons">
+            <button id="btnDownload" class="btn-main">↓ Download PNG</button>
+            <button id="btnRetake" class="btn-sub">Retake</button>
         </div>
-
-    </section>
-
-    <!-- STICKERS -->
-    <section class="panel">
-
-        <h2>♡ Decorate your strip</h2>
-
-        <p class="section-desc">
-            Choose your favorite stickers!
-        </p>
-
-        <div class="sticker-list">
-
-            <button class="sticker-option" data-sticker="🎀">🎀</button>
-            <button class="sticker-option" data-sticker="♡">♡</button>
-            <button class="sticker-option" data-sticker="✧">✧</button>
-            <button class="sticker-option" data-sticker="🌷">🌷</button>
-            <button class="sticker-option" data-sticker="🍒">🍒</button>
-            <button class="sticker-option" data-sticker="🦋">🦋</button>
-            <button class="sticker-option" data-sticker="⭐">⭐</button>
-            <button class="sticker-option" data-sticker="🧸">🧸</button>
-            <button class="sticker-option" data-sticker="☁️">☁️</button>
-            <button class="sticker-option" data-sticker="୨୧">୨୧</button>
-            <button class="sticker-option" data-sticker="💌">💌</button>
-            <button class="sticker-option" data-sticker="🐰">🐰</button>
-
-        </div>
-
-        <h3 class="subheading">K-pop mini dolls ♡</h3>
-
-        <p class="section-desc">
-            Meet your little photobooth friends!
-        </p>
-
-        <div class="doll-list">
-
-            <button class="doll-option" data-doll="🐰🎀">
-                <span>🐰🎀</span>
-                <small>Bunny</small>
-            </button>
-
-            <button class="doll-option" data-doll="🐻💗">
-                <span>🐻💗</span>
-                <small>Berry</small>
-            </button>
-
-            <button class="doll-option" data-doll="🐱⭐">
-                <span>🐱⭐</span>
-                <small>Mimi</small>
-            </button>
-
-            <button class="doll-option" data-doll="🐼🩷">
-                <span>🐼🩷</span>
-                <small>Panda</small>
-            </button>
-
-            <button class="doll-option" data-doll="🐥🌼">
-                <span>🐥🌼</span>
-                <small>Sunny</small>
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- RESULT -->
-    <section class="panel result-panel">
-
-        <h2>♡ Your little memories</h2>
-
-        <p class="section-desc">
-            Your photostrip will appear here.
-        </p>
-
-        <div id="photo-strip" class="photo-strip pastel">
-
-            <div class="strip-title">
-                YURAMI PHOTOBOOTH
-            </div>
-
-            <div class="photo-slots">
-
-                <div class="photo-placeholder">01 ♡</div>
-                <div class="photo-placeholder">02 ♡</div>
-                <div class="photo-placeholder">03 ♡</div>
-                <div class="photo-placeholder">04 ♡</div>
-
-            </div>
-
-            <div class="strip-decor">
-                ♡ made with love ♡
-            </div>
-
-        </div>
-
-        <div class="result-actions">
-
-            <button id="download" class="primary-btn">
-                ↓ Download Photostrip
-            </button>
-
-            <button id="resetDesign" class="secondary-btn">
-                Reset Decorations
-            </button>
-
-        </div>
-
     </section>
 
 </main>
 
-<footer>
-    <div>yurami ♡</div>
-    <p>little moments, captured forever.</p>
-    <small>© 2026 YURAMI</small>
-</footer>
-
 <script src="./script.js"></script>
-
 </body>
 </html>
