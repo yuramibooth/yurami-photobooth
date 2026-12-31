@@ -1,7 +1,3 @@
-
-/* =================================
-   RESET & BASE
-================================= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -9,619 +5,178 @@
 }
 
 body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: linear-gradient(180deg, #fff5f7 0%, #f5f0ff 50%, #f0f9ff 100%);
-    color: #5a4654;
-    line-height: 1.5;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #141418;
+    color: #fff;
     min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
-    border: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+.app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-button:active {
-    transform: scale(0.96);
-}
-
-/* =================================
-   HEADER & INTRO
-================================= */
-.header {
+.screen {
+    display: none;
+    width: 100%;
     text-align: center;
-    padding: 28px 16px 12px;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.brand {
+.screen.active {
+    display: flex;
+}
+
+.logo {
     font-family: Georgia, serif;
-    font-size: 32px;
+    font-size: 42px;
     font-weight: bold;
-    color: #9e6b89;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
-.brand span {
-    color: #e88ca5;
-    margin-left: 4px;
+.logo span {
+    color: #ff5e8a;
 }
 
-.header p {
+h1 {
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: #ddd;
+}
+
+h2 {
+    font-size: 16px;
+    color: #f3c4d3;
+    margin-top: 6px;
+}
+
+.subtitle, .hint {
     font-size: 13px;
-    color: #9c8293;
-    letter-spacing: 1px;
+    color: #aaa;
 }
 
-.container {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 0 16px 40px;
-}
-
-.intro {
-    text-align: center;
-    margin-bottom: 24px;
-}
-
-.eyebrow {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: #b47a96;
-    background: #ffffff;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(180, 122, 150, 0.12);
-}
-
-.intro h1 {
-    font-family: Georgia, serif;
-    font-size: 28px;
-    color: #6f4b61;
-    margin-bottom: 6px;
-}
-
-.intro p {
-    font-size: 14px;
-    color: #846a7a;
-}
-
-/* =================================
-   PANELS
-================================= */
-.panel {
-    background: rgba(255, 255, 255, 0.9);
-    border: 2px solid #fff;
-    border-radius: 22px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 24px rgba(173, 130, 157, 0.12);
-    text-align: center;
-}
-
-.panel h2 {
-    font-size: 18px;
-    color: #7c566e;
-    margin-bottom: 12px;
-}
-
-.subheading {
-    font-size: 15px;
-    color: #8f6481;
-    margin: 18px 0 6px;
-}
-
-.section-desc {
-    font-size: 13px;
-    color: #937889;
-    margin-bottom: 12px;
-}
-
-/* =================================
-   FRAMES
-================================= */
-.frame-list {
+.grid-frames {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
 }
 
-.frame-option {
-    background: #fdf6f9;
-    border: 2px solid #f0dce5;
-    border-radius: 14px;
-    padding: 10px 6px;
-    font-size: 12px;
-    color: #7c566e;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
+.frame-card, .partner-btn {
+    background: #23232c;
+    color: #eee;
+    border: 2px solid #383846;
+    border-radius: 12px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
 }
 
-.frame-option.active {
-    border-color: #d98cb3;
-    background: #fff;
-    box-shadow: 0 4px 12px rgba(217, 140, 179, 0.25);
+.frame-card.active, .partner-btn.active {
+    border-color: #ff5e8a;
+    background: #35212b;
+    color: #fff;
 }
 
-.frame-preview {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+.partner-controls {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: center;
-    font-size: 16px;
+    gap: 8px;
 }
 
-.pastel-preview { background: linear-gradient(135deg, #fce0e8, #e7ddfa); }
-.retro-preview { background: #d9bd9c; color: #694b35; }
-.kpop-preview { background: linear-gradient(135deg, #dfd0ff, #ffcde6); }
-.coquette-preview { background: #f8dce3; }
+.upload-label {
+    display: inline-block;
+}
 
-/* =================================
-   CAMERA
-================================= */
-.camera-box {
+.camera-stage {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
-    background: #f9eef3;
-    border: 3px dashed #e2bfd0;
+    background: #000;
     border-radius: 16px;
     overflow: hidden;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border: 2px solid #333;
 }
 
 #camera {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    transform: scaleX(-1);
 }
 
-#camera-message {
+.partner-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 88%;
+    max-width: 48%;
+    pointer-events: none;
+    object-fit: contain;
+}
+
+.countdown {
     position: absolute;
     inset: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #a98196;
-    background: #f9eef3;
-    padding: 16px;
+    font-size: 80px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.35);
 }
 
-#camera-message span {
-    font-size: 32px;
-    margin-bottom: 6px;
+.countdown[hidden] {
+    display: none;
 }
 
-#camera-message p {
-    font-size: 14px;
-    font-weight: 600;
+#resultCanvas {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
-#camera-message small {
-    font-size: 12px;
-    opacity: 0.85;
-}
-
-/* =================================
-   BUTTONS
-================================= */
-.camera-controls,
-.capture-controls,
-.result-actions {
+.nav-buttons, .camera-actions {
     display: flex;
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-top: 6px;
 }
 
-.primary-btn,
-.capture-btn {
-    background: linear-gradient(135deg, #eb9bb7, #c9a7eb);
+.btn-main {
+    background: #ff5e8a;
     color: #fff;
-    padding: 10px 18px;
+    border: none;
+    padding: 12px 24px;
     border-radius: 999px;
     font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(201, 167, 235, 0.35);
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.secondary-btn,
-.reset-btn,
-.gallery-btn {
-    background: #f8edf3;
-    color: #7c566e;
-    border: 1.5px solid #e6cbd9;
-    padding: 9px 16px;
+.btn-sub {
+    background: #2b2b36;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 11px 20px;
     border-radius: 999px;
     font-size: 13px;
-    font-weight: 600;
-}
-
-.gallery-controls {
-    margin-top: 8px;
-}
-
-#camera-status,
-#photo-count {
-    font-size: 12px;
-    color: #9c7b8f;
-    margin: 6px 0 12px;
-}
-
-/* =================================
-   FILTERS
-================================= */
-.filter-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-}
-
-.filter-option {
-    background: #fdf6f9;
-    border: 2px solid #f0dce5;
-    border-radius: 12px;
-    padding: 8px 6px;
-    font-size: 12px;
-    color: #7c566e;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-.filter-option.active {
-    border-color: #c9a7eb;
-    background: #fff;
-    font-weight: 600;
-}
-
-.filter-swatch {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.normal-swatch { background: linear-gradient(135deg, #ffd6e0, #c8e7ff); }
-.soft-swatch { background: linear-gradient(135deg, #ffe3ec, #f7d6e0); }
-.vintage-swatch { background: linear-gradient(135deg, #d7b892, #a98b6d); }
-.cream-swatch { background: linear-gradient(135deg, #fff1d6, #e8d5b7); }
-.dreamy-swatch { background: linear-gradient(135deg, #f3e1ff, #ffe6f0); }
-.bw-swatch { background: linear-gradient(135deg, #333, #ccc); }
-
-/* =================================
-   STICKERS & DOLLS
-================================= */
-.sticker-list {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-}
-
-.sticker-option {
-    background: #fdf6f9;
-    border: 2px solid #f0dce5;
-    border-radius: 12px;
-    height: 44px;
-    font-size: 20px;
-}
-
-.sticker-option.active {
-    border-color: #e88ca5;
-    background: #ffeef4;
-}
-
-.doll-list {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-}
-
-.doll-option {
-    background: #fdf6f9;
-    border: 2px solid #f0dce5;
-    border-radius: 12px;
-    padding: 8px 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    color: #7c566e;
-}
-
-.doll-option.active {
-    border-color: #c9a7eb;
-    background: #f4ecff;
-}
-
-.doll-option span {
-    font-size: 16px;
-}
-
-.doll-option small {
-    font-size: 10px;
-}
-
-/* =================================
-   PHOTO STRIP & SLOTS
-================================= */
-.photo-strip {
-    position: relative;
-    width: 100%;
-    max-width: 280px;
-    margin: 0 auto 18px;
-    padding: 20px 18px 26px;
-    border-radius: 16px;
-    overflow: hidden;
-    isolation: isolate;
-    box-shadow: 0 10px 28px rgba(150, 110, 138, 0.22);
-}
-
-.strip-title {
-    font-family: Georgia, serif;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    color: #795f88;
-    margin-bottom: 28px;
-    padding-bottom: 6px;
-}
-
-.photo-slots {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-.photo-placeholder {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    background: rgba(255, 255, 255, 0.65);
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #a68b9c;
-    font-size: 14px;
-    font-weight: 600;
-    z-index: 1;
-}
-
-.photo-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.slot-stickers {
-    position: absolute;
-    inset: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    pointer-events: none;
-    font-size: 18px;
-}
-
-.slot-stickers span:last-child {
-    align-self: flex-start;
-}
-
-.strip-dolls {
-    font-size: 20px;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin: 8px 0 14px;
-}
-
-.strip-decor {
-    font-family: Georgia, serif;
-    font-size: 11px;
-    color: #795f88;
-    margin-top: 22px;
-}
-
-/* KEEP DECORATIONS ABOVE PHOTO */
-.photo-strip .strip-dolls,
-.photo-strip .strip-decor,
-.photo-strip .strip-title {
-    position: relative;
-    z-index: 4;
-}
-
-.photo-strip::before,
-.photo-strip::after {
-    position: absolute;
-    pointer-events: none;
-    white-space: pre-wrap;
-    z-index: 3;
-}
-
-/* =================================
-   YURAMI FRAME DECORATIONS
-================================= */
-
-/* PASTEL */
-.photo-strip.pastel {
-    background: linear-gradient(145deg, #fce0e8, #e7ddfa, #dceff0);
-    border: 5px solid #fff;
-}
-
-.photo-strip.pastel::before {
-    content: "✧  ♡  ☁  ✿  ♡  ✧";
-    top: 48px;
-    left: 12px;
-    right: 12px;
-    text-align: center;
-    font-size: 14px;
-    color: #b18ab8;
-    opacity: .9;
-}
-
-.photo-strip.pastel::after {
-    content: "♡   ✧   ୨୧   ✿";
-    bottom: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 14px;
-    color: #b18ab8;
-}
-
-/* RETRO */
-.photo-strip.retro {
-    background: #d9bd9c;
-    border: 8px double #a37b55;
-    border-radius: 3px;
-}
-
-.photo-strip.retro .strip-title {
-    letter-spacing: 3px;
-    color: #694b35;
-    border-bottom: 1px solid #a37b55;
-}
-
-.photo-strip.retro::before {
-    content: "✿  1970s MEMORY  ✿";
-    top: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: #805d3d;
-    font-family: Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.photo-strip.retro::after {
-    content: "FILM NO. 001  •  FOREVER";
-    bottom: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: #805d3d;
-    font-family: Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-}
-
-.photo-strip.retro .photo-placeholder {
-    border: 3px solid #a37b55;
-    border-radius: 0;
-}
-
-/* KPOP */
-.photo-strip.kpop {
-    background: linear-gradient(145deg, #dfd0ff, #ffcde6);
-    border: 5px solid white;
-    border-radius: 22px;
-}
-
-.photo-strip.kpop .strip-title {
-    color: #815b9f;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.photo-strip.kpop::before {
-    content: "★  ✧  ♡  ✦  ☆  ✧";
-    top: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 14px;
-    color: #9871c7;
-}
-
-.photo-strip.kpop::after {
-    content: "MY LITTLE IDOL ♡";
-    bottom: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: #9468b9;
-    font-weight: bold;
-    font-size: 10px;
-    letter-spacing: 2.5px;
-}
-
-.photo-strip.kpop .photo-placeholder {
-    border: 3px solid white;
-    border-radius: 12px;
-}
-
-/* COQUETTE */
-.photo-strip.coquette {
-    background: #f8dce3;
-    border: 8px double white;
-    border-radius: 18px;
-}
-
-.photo-strip.coquette .strip-title {
-    color: #a65e78;
-    letter-spacing: 2px;
-}
-
-.photo-strip.coquette::before {
-    content: "୨୧  🎀  ୨୧";
-    top: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: #bd7c91;
-    font-size: 15px;
-}
-
-.photo-strip.coquette::after {
-    content: "♡  pearls & pretty things  ♡";
-    bottom: 48px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: #b66f85;
-    font-family: Georgia, serif;
-    font-size: 10px;
-    font-style: italic;
-}
-
-.photo-strip.coquette .photo-placeholder {
-    border: 2px solid white;
-    border-radius: 10px;
-}
-
-/* =================================
-   FOOTER
-================================= */
-footer {
-    text-align: center;
-    padding: 20px 16px 36px;
-    color: #9c8293;
-    font-size: 12px;
-}
-
-footer div {
-    font-family: Georgia, serif;
-    font-size: 18px;
-    color: #9e6b89;
-    margin-bottom: 4px;
+    cursor: pointer;
 }
